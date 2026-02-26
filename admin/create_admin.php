@@ -1,0 +1,15 @@
+<?php
+include '../config.php';
+
+$username = "Auniversal1";
+$password = password_hash("Auniversal@123", PASSWORD_DEFAULT);
+
+$stmt = $conn->prepare("INSERT INTO admins (username, password) VALUES (?, ?)");
+$stmt->bind_param("ss", $username, $password);
+
+if($stmt->execute()){
+    echo "Admin created successfully!";
+} else {
+    echo "Error: " . $stmt->error;
+}
+?>
